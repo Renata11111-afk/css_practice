@@ -1,1 +1,118 @@
+$person-width: 200px;
+$main-text-color: #2F4F4F;
+$secondary-text-color: #000000;
+$rank-color: #8B0000;
+$rank-bg-color: #FFFFFF;
+$hover-bg-color: #eeeeee;
 
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.people {
+  --columns: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), $person-width);
+  justify-content: center;
+  gap: 30px 40px;
+  padding: 30px 35px;
+
+  @media (min-width: 1000px) {
+    --columns: 4;
+  }
+}
+
+.person {
+  width: $person-width;
+  margin: 0;
+  text-align: center;
+  transition: background-color 0.3s ease, padding 0.3s ease;
+
+  &__photo {
+    position: relative;
+    width: $person-width;
+    height: $person-width;
+    transition: transform 0.5s ease 1s;
+  }
+
+  &__img {
+    border-radius: 50%;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: border-radius 0.5s ease 1s, transform 0.5s ease 1s;
+  }
+
+  &__rank {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: $rank-bg-color;
+
+    color: $rank-color;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 32px;
+    text-align: center;
+
+    transition: transform 0.5s ease 1s;
+  }
+
+  &__details {
+    text-align: center;
+    position: relative;
+    margin-top: 8px;
+  }
+
+  &__name{
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 100%;
+    text-align: center;
+    color: $main-text-color;
+    transition: font-size 0.5s ease 1s;
+  }
+
+  &__extra{
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+  }
+
+  &__sport,
+  &__pay{
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 100%;
+    color: $secondary-text-color;
+    margin-top: 4px;
+  }
+
+  &:hover {
+    cursor: pointer;
+    background-color: $hover-bg-color;
+    padding: 10px; 
+
+    transform: scale(1.2);
+    padding: 32px;
+
+    .person__extra {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .person__img {
+      border-radius: 60px; 
+      transform: scale(1.2);
+    }
+
+    .person__rank {
+      transform: translateY(-50%) scale(1.2);
+    }
+  }
+}
